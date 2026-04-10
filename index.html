@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>🎂 Birthday Surprise</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      overflow: hidden;
+      color: white;
+      text-align: center;
+      background: linear-gradient(-45deg, #0f172a, #1e1b4b, #0b1220, #1f2937);
+      background-size: 400% 400%;
+      animation: bg 10s ease infinite;
+    }
+
+    @keyframes bg {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    h1 {
+      margin-top: 70px;
+      font-size: 45px;
+      color: #f472b6;
+      text-shadow: 0 0 20px #f472b6;
+    }
+
+    p {
+      font-size: 18px;
+      opacity: 0.8;
+    }
+
+    .card {
+      width: 320px;
+      margin: 40px auto;
+      padding: 25px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 30px rgba(255,255,255,0.1);
+      transform: scale(0.8);
+      opacity: 0;
+      transition: 0.6s ease;
+    }
+
+    .card.show {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #22c55e, #3b82f6);
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    /* Balloons */
+    .balloon {
+      position: absolute;
+      width: 30px;
+      height: 40px;
+      border-radius: 50%;
+      bottom: -50px;
+      animation: floatUp 8s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-120vh); }
+    }
+
+    /* Confetti */
+    .confetti {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      top: 0;
+      animation: fall 4s linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0); }
+      100% { transform: translateY(100vh) rotate(360deg); }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<h1>🎂 Happy Birthday!</h1>
+<p id="text">Click below for a surprise ✨</p>
+
+<button onclick="start()">Reveal Surprise</button>
+
+<div class="card" id="card">
+  <h2>🎉 Surprise!</h2>
+  <p id="msg"></p>
+</div>
+
+<script>
+  function start() {
+    document.getElementById("card").classList.add("show");
+    typeMessage();
+    createBalloons();
+    createConfetti();
+  }
+
+  // typing effect
+  function typeMessage() {
+    let text = "Wishing you happiness, success, and endless joy ✨ Have an amazing year ahead!";
+    let i = 0;
+
+    function type() {
+      if (i < text.length) {
+        document.getElementById("msg").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(type, 40);
+      }
+    }
+    type();
+  }
+
+  // balloons
+  function createBalloons() {
+    for (let i = 0; i < 15; i++) {
+      let b = document.createElement("div");
+      b.className = "balloon";
+      b.style.left = Math.random() * 100 + "vw";
+      b.style.background = randomColor();
+      b.style.animationDuration = (Math.random() * 5 + 5) + "s";
+      document.body.appendChild(b);
+    }
+  }
+
+  // confetti
+  function createConfetti() {
+    for (let i = 0; i < 40; i++) {
+      let c = document.createElement("div");
+      c.className = "confetti";
+      c.style.left = Math.random() * 100 + "vw";
+      c.style.background = randomColor();
+      c.style.animationDuration = (Math.random() * 3 + 2) + "s";
+      document.body.appendChild(c);
+    }
+  }
+
+  function randomColor() {
+    const colors = ["#f43f5e", "#3b82f6", "#22c55e", "#facc15", "#a855f7", "#fb7185"];
+    return colors[Math.floor(Math.random() * colors.length)];
+  }
+</script>
+
+</body>
+</html>
